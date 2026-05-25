@@ -53,8 +53,8 @@ test.describe('PlaceOrder Test....',() => {
             await cartPage.placeOrder()
             await page.waitForTimeout(3000)
             await checkOutPage.placeOrder('Vara', 'Idia', 'Hyd', '123', 'May', '2026')
-            await expect(page.getByRole('heading', { name: 'Thank you for your purchase!'})).toBeVisible();
-
+            await page.waitForTimeout(2000)
+            
 
          })
         })

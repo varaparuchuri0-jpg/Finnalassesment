@@ -10,6 +10,8 @@ export default class CheckOutPage{
     readonly yearInp: Locator
     readonly closeBtn: Locator
     readonly purchaseBtn: Locator
+    readonly orderMsg: Locator
+    readonly orderDetails: Locator
 
     constructor(page: Page){
         this.page = page
@@ -21,6 +23,8 @@ export default class CheckOutPage{
         this.yearInp = page.getByRole('textbox', { name: 'Year:' })
         this.purchaseBtn = page.getByRole('button', { name: 'Purchase' })
         this.closeBtn = page.getByRole('button', { name: 'Close'})
+        this.orderMsg = page.locator('//*[@data-animation="pop"]/h2')
+        this.orderDetails = page.locator('//*[@data-animation="pop"]/p')
 //       await expect(page.getByRole('heading', { name: 'Thank you for your purchase!'})).toBeVisible();
 
     }
@@ -32,6 +36,12 @@ export default class CheckOutPage{
         await this.monthInp.fill(strMonth)
         await this.yearInp.fill(numYear)
         await this.purchaseBtn.click()
+        const orderMsgVal = await this.orderMsg.innerText()
+        console.log('${orderMsgVal}')
+
+        const orderDetVal = await this.orderDetails.innerText()
+        console.log('Order Details:\n ${orderMsgVal}')
+        
         
     }
 }
